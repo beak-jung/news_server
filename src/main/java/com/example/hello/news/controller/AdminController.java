@@ -77,12 +77,12 @@ public class AdminController {
         return "redirect:/admin/source";
     }
     @GetMapping("/inputArticles")
-    public String inputArticles(@RequestParam("category")String category Model model) {
+    public String inputArticles(@RequestParam("category")String category, Model model) {
         try {
             newsService.inputArticles(category);
         } catch (URISyntaxException|IOException|InterruptedException|RuntimeException e) {
             e.getStackTrace();
-            model.addAtrribute("error", getMessage());
+            model.addAttribute("error", e.getMessage());
             return "index";
         }
         return "index";
